@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internship Board</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Internship Opportunities</h1>
+      <p>Browse and filter open internship roles across domains.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Search and Filter Controls -->
+    <section aria-labelledby="filter-heading" class="controls-panel">
+      <h2 id="filter-heading" class="visually-hidden">Search and Filter Internships</h2>
+
+      <div class="control-group">
+        <label for="search-input">Search by role, skill, or city</label>
+        <input
+          type="search"
+          id="search-input"
+          name="search"
+          placeholder="e.g., Frontend, SQL, Pune..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="control-group">
+        <label for="domain-select">Filter by domain</label>
+        <select id="domain-select" name="domain">
+          <option value="all">All Domains</option>
+          <option value="Full Stack Development">Full Stack Development</option>
+          <option value="UI/UX">UI/UX</option>
+          <option value="Data Analytics">Data Analytics</option>
+          <option value="Cyber Security">Cyber Security</option>
+        </select>
+      </div>
+
+      <button type="button" id="reset-btn" class="btn-secondary">Reset Filters</button>
+    </section>
+
+    <!-- Live Status for Screen Readers -->
+    <p id="results-count" class="results-count" aria-live="polite"></p>
+
+    <!-- Error State -->
+    <section id="error-state" class="state-box error-box" role="alert" hidden>
+      <h2>Unable to load internships</h2>
+      <p id="error-message">Something went wrong while loading the internship data.</p>
+      <button type="button" id="retry-btn" class="btn-primary">Try Again</button>
+    </section>
+
+    <!-- Empty State -->
+    <section id="empty-state" class="state-box" hidden>
+      <h2>No matching internships found</h2>
+      <p>Try clearing your search words or selecting "All Domains".</p>
+      <button type="button" id="empty-reset-btn" class="btn-primary">Clear All Filters</button>
+    </section>
+
+    <!-- Internship Cards List -->
+    <section aria-label="Internship listings">
+      <ul id="internship-grid" class="card-grid"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
